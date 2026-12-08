@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily HQ · Rahath Khan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --chalk:#EEF1F4; --panel:#FFFFFF; --ink:#16202A; --mute:#5B6774; --line:#D5DBE1;
+    --playhead:#2F6FEB; --violet:#8E7CF0; --mango:#F0A93B; --sea:#2BA58F; --rose:#E0607E;
+    --display:"Bricolage Grotesque",system-ui,sans-serif;
+    --body:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--chalk);color:var(--ink);font:400 15px/1.5 var(--body);padding:28px clamp(16px,4vw,48px) 48px;max-width:1180px;margin:0 auto}
+  button,input{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--playhead);outline-offset:2px}
+
+  header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+  h1{font:800 clamp(34px,6vw,58px)/.95 var(--display);letter-spacing:-.02em}
+  .sub{color:var(--mute);margin-top:6px}
+  .tc{font:500 clamp(22px,3.4vw,34px)/1 var(--mono);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+  .tc small{display:block;font:400 11px/1.4 var(--mono);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;text-align:right}
+
+  /* Signature: the day as an edit timeline */
+  .timeline{background:var(--ink);border-radius:10px;padding:14px 0 12px;margin-bottom:22px;overflow-x:auto}
+  .tl-inner{position:relative;min-width:880px;padding:0 16px}
+  .ruler{position:relative;height:18px;font:400 10px var(--mono);color:#8A97A6}
+  .ruler span{position:absolute;transform:translateX(-50%)}
+  .track{position:relative;height:58px;margin-top:6px}
+  .clip{position:absolute;top:0;bottom:0;border-radius:5px;padding:6px 7px;overflow:hidden;color:var(--ink);font-size:12px;line-height:1.25;border-left:3px solid rgba(0,0,0,.25)}
+  .clip b{display:block;font:500 10px var(--mono);opacity:.75}
+  .clip.done{opacity:.45}
+  .c-train{background:var(--rose)} .c-edit{background:var(--violet)} .c-biz{background:var(--mango)} .c-life{background:#B7C3CF}
+  .playhead{position:absolute;top:-24px;bottom:-4px;width:2px;background:var(--playhead);pointer-events:none}
+  .playhead::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:9px solid var(--playhead)}
+  .now-label{font:500 11px var(--mono);color:#C9D4E0;padding:8px 16px 0}
+  .now-label em{font-style:normal;color:#fff}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+  h2{font:800 20px/1.1 var(--display);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  h2 i{width:10px;height:10px;border-radius:2px;display:inline-block}
+  .hint{color:var(--mute);font-size:13px;margin-bottom:12px}
+
+  .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+  .check:first-of-type{border-top:0}
+  .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--sea);flex:none}
+  .check input:checked + span{text-decoration:line-through;color:var(--mute)}
+
+  .ex{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+  .ex:first-of-type{border-top:0}
+  .ex small{display:block;color:var(--mute);font:400 12px var(--mono)}
+  .sets{display:flex;gap:6px}
+  .set{width:26px;height:26px;border-radius:50%;border:2px solid var(--rose);background:transparent;cursor:pointer}
+  .set[aria-pressed="true"]{background:var(--rose)}
+  .week{display:flex;gap:6px;margin-top:14px}
+  .day{flex:1;text-align:center;font:500 11px var(--mono);padding:7px 0;border-radius:6px;background:var(--chalk);color:var(--mute)}
+  .day.on{background:var(--rose);color:#fff}
+  .day.today{outline:2px solid var(--ink);outline-offset:-2px}
+  .streak{margin-top:10px;font-size:13px;color:var(--mute)}
+  .streak strong{color:var(--ink)}
+
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .stage{background:var(--chalk);border-radius:8px;padding:10px 6px;text-align:center}
+  .stage .n{font:800 26px/1 var(--display)}
+  .stage .l{font:400 11px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 6px}
+  .stage button{border:0;background:var(--panel);border-radius:4px;width:24px;height:22px;cursor:pointer}
+  form{display:flex;gap:8px;margin-top:8px}
+  form input{flex:1;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:var(--chalk)}
+  .btn{border:0;border-radius:6px;padding:7px 12px;background:var(--ink);color:#fff;cursor:pointer}
+
+  footer{margin-top:26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute);font-size:13px}
+  .flow{font:400 12px var(--mono)}
+  .flow b{color:var(--ink);font-weight:500}
+  .reset{background:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+  @media (prefers-reduced-motion:no-preference){.playhead{transition:left .6s linear}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Daily HQ</h1>
+    <p class="sub" id="date">Training, editing and business, one screen.</p>
+  </div>
+  <div class="tc" aria-live="off"><small>Now · timecode</small><span id="tc">00:00:00:00</span></div>
+</header>
+
+<div class="timeline" role="region" aria-label="Today's schedule as a timeline">
+  <div class="tl-inner">
+    <div class="ruler" id="ruler"></div>
+    <div class="track" id="track"><div class="playhead" id="playhead"></div></div>
+  </div>
+  <p class="now-label" id="nowLabel"></p>
+</div>
+
+<div class="grid">
+  <section aria-labelledby="h-three">
+    <h2 id="h-three"><i style="background:var(--sea)"></i>Today's three</h2>
+    <p class="hint">If only these get done, the day counts.</p>
+    <div id="three"></div>
+  </section>
+
+  <section aria-labelledby="h-train">
+    <h2 id="h-train"><i style="background:var(--rose)"></i>Training</h2>
+    <p class="hint">Pull + push day. Tap a circle when a set is done.</p>
+    <div id="exercises"></div>
+    <div class="week" id="week"></div>
+    <p class="streak" id="streak"></p>
+  </section>
+
+  <section aria-labelledby="h-biz">
+    <h2 id="h-biz"><i style="background:var(--mango)"></i>Business</h2>
+    <p class="hint">Content pipeline this week, then open tasks.</p>
+    <div class="pipe" id="pipe"></div>
+    <div id="tasks"></div>
+    <form id="addTask"><input id="taskIn" aria-label="New task" placeholder="Add a task" autocomplete="off"><button class="btn">Add</button></form>
+  </section>
+</div>
+
+<footer>
+  <p class="flow">How it works: <b>notes</b> &rarr; <b>sync script, every 30 min</b> &rarr; <b>this page</b>. This public version runs on sample data; your ticks stay in this browser.</p>
+  <button class="reset" id="reset">Reset demo</button>
+</footer>
+
+<script>
+const START=5*60, END=23*60, KEY="dailyhq-demo-v1";
+const today=new Date(), dayKey=today.toISOString().slice(0,10);
+const schedule=[
+  ["06:00","06:30","Wake, water, plan","life"],["06:30","07:45","Training: pull + push","train"],
+  ["08:00","09:00","Breakfast","life"],["09:00","12:30","Deep edit block","edit"],
+  ["12:30","13:30","Lunch + walk","life"],["13:30","15:00","Client calls + quotes","biz"],
+  ["15:00","17:30","Shoot B-roll","edit"],["17:30","19:00","Upload + captions","biz"],
+  ["19:00","21:30","Family time","life"],["21:30","22:30","Review, plan tomorrow","biz"]
+];
+const three=["Finish the café promo edit, export 9:16 and 1:1","Send two shoot quotes","Write Thursday's product shot list"];
+const exercises=[["Pull-ups","5 × 8",5],["Dips","4 × 12",4],["Muscle-ups","5 × 3",5],["Hollow hold","3 × 40s",3]];
+const stages=["Ideas","Filmed","Editing","Posted"];
+const seed=()=>({day:dayKey,three:[],sets:{},trained:{},pipe:[12,6,3,9],tasks:[["Invoice last week's shoot",false],["Back up the SSD",false],["Reply to brand enquiry",true]]});
+const store={get(){try{return localStorage.getItem(KEY)}catch(e){return null}},set(v){try{localStorage.setItem(KEY,v)}catch(e){}},clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+let s=JSON.parse(store.get()||"null")||seed();
+if(s.day!==dayKey){s.day=dayKey;s.three=[];s.sets={};}
+const save=()=>store.set(JSON.stringify(s));
+const mins=t=>{const[h,m]=t.split(":");return h*60+ +m};
+const pct=m=>((m-START)/(END-START))*100;
+const $=id=>document.getElementById(id);
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+$("date").textContent=today.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})+" · training, editing and business, one screen.";
+for(let h=6;h<=22;h+=2){$("ruler").insertAdjacentHTML("beforeend",`<span style="left:${pct(h*60)}%">${String(h).padStart(2,"0")}:00</span>`)}
+schedule.forEach(([a,b,what,k])=>{$("track").insertAdjacentHTML("afterbegin",`<div class="clip c-${k}" data-end="${mins(b)}" style="left:${pct(mins(a))}%;width:calc(${pct(mins(b))-pct(mins(a))}% - 3px)" title="${a}–${b} ${what}"><b>${a}</b>${mins(b)-mins(a)>=45?what:""}</div>`)});
+
+function tick(){
+  const d=new Date(), m=d.getHours()*60+d.getMinutes();
+  $("tc").textContent=[d.getHours(),d.getMinutes(),d.getSeconds(),Math.floor(d.getMilliseconds()/40)].map(n=>String(n).padStart(2,"0")).join(":");
+  const clamped=Math.min(Math.max(m,START),END);
+  $("playhead").style.left=pct(clamped)+"%";
+  document.querySelectorAll(".clip").forEach(c=>c.classList.toggle("done",+c.dataset.end<=m));
+  const cur=schedule.find(([a,b])=>m>=mins(a)&&m<mins(b)), next=schedule.find(([a])=>mins(a)>m);
+  $("nowLabel").innerHTML=cur?`Now: <em>${cur[2]}</em> until ${cur[1]}`:next?`Next: <em>${next[2]}</em> at ${next[0]}`:"Day done. Plan tomorrow.";
+}
+
+function render(){
+  $("three").innerHTML=three.map((t,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${s.three[i]?"checked":""}><span>${t}</span></label>`).join("");
+  $("exercises").innerHTML=exercises.map(([n,rx,c],i)=>`<div class="ex"><div>${n}<small>${rx}</small></div><div class="sets">${Array.from({length:c},(_,j)=>{const on=!!(s.sets[i]||[])[j];return `<button class="set" aria-label="${n} set ${j+1}" aria-pressed="${on}" data-i="${i}" data-j="${j}"></button>`}).join("")}</div></div>`).join("");
+  const done=exercises.every((e,i)=>(s.sets[i]||[]).filter(Boolean).length===e[2]);
+  if(done)s.trained[dayKey]=true; else delete s.trained[dayKey];
+  const mon=new Date(today);mon.setDate(today.getDate()-((today.getDay()+6)%7));
+  let html="",count=0;
+  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);const k=d.toISOString().slice(0,10);const on=!!s.trained[k]||(k<dayKey&&i%3!==2);if(on)count++;html+=`<div class="day ${on?"on":""} ${k===dayKey?"today":""}">${"MTWTFSS"[i]}</div>`}
+  $("week").innerHTML=html;
+  $("streak").innerHTML=`<strong>${count}</strong> sessions this week${done?" · today logged":""}`;
+  $("pipe").innerHTML=stages.map((l,i)=>`<div class="stage"><div class="n">${s.pipe[i]}</div><div class="l">${l}</div><button aria-label="Remove one from ${l}" data-p="${i}" data-d="-1">−</button> <button aria-label="Add one to ${l}" data-p="${i}" data-d="1">+</button></div>`).join("");
+  $("tasks").innerHTML=s.tasks.map(([t,d],i)=>`<label class="check"><input type="checkbox" data-t="${i}" ${d?"checked":""}><span>${esc(t)}</span></label>`).join("");
+  save();
+}
+
+document.addEventListener("change",e=>{const el=e.target;
+  if(el.dataset.i!==undefined&&el.closest("#three")){s.three[+el.dataset.i]=el.checked;render()}
+  if(el.dataset.t!==undefined){s.tasks[+el.dataset.t][1]=el.checked;render()}});
+document.addEventListener("click",e=>{const el=e.target;
+  if(el.classList.contains("set")){const i=+el.dataset.i,j=+el.dataset.j;(s.sets[i]=s.sets[i]||[])[j]=!(s.sets[i][j]);render()}
+  if(el.dataset.p!==undefined){const i=+el.dataset.p;s.pipe[i]=Math.max(0,s.pipe[i]+ +el.dataset.d);render()}});
+$("addTask").addEventListener("submit",e=>{e.preventDefault();const v=$("taskIn").value.trim();if(v){s.tasks.unshift([v,false]);$("taskIn").value="";render()}});
+$("reset").addEventListener("click",()=>{store.clear();s=seed();render()});
+
+render();tick();setInterval(()=>{const d=new Date();$("tc").textContent=[d.getHours(),d.getMinutes(),d.getSeconds(),Math.floor(d.getMilliseconds()/40)].map(n=>String(n).padStart(2,"0")).join(":")},40);setInterval(tick,30000);
+</script>
+</body>
+</html>
