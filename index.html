@@ -190,6 +190,15 @@ dialog#player::backdrop { background: rgba(8, 9, 12, 0.82); }
 .player-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
 .player-bar .links a { color: #fff; }
 .player-bar button { font: 700 0.9rem var(--body); color: #101217; background: #fff; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.card { align-content: start; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cover.wide { aspect-ratio: 16 / 9; }
+.len { position: absolute; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,0.72); color: #fff; font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.row .grid + .grid { margin-top: 10px; }
+@media (max-width: 720px) { .grid.two { grid-template-columns: 1fr; } }
+dialog#player.wide { max-width: min(94vw, 1080px); }
+dialog#player.wide video { aspect-ratio: 16 / 9; }
+@media print { .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .len { display: none; } }
 </style>
 <title>Rahath Khan</title>
 </head>
@@ -225,7 +234,7 @@ dialog#player::backdrop { background: rgba(8, 9, 12, 0.82); }
 
   <section class="row" aria-labelledby="top">
     <div class="row-head">
-      <h2 id="top">Top videos</h2>
+      <h2 id="top">OSU Bio Food: top videos</h2>
       <p>Tap a video to play it here</p>
     </div>
     <div class="grid five">
@@ -248,6 +257,65 @@ dialog#player::backdrop { background: rgba(8, 9, 12, 0.82); }
       <div class="card">
         <button class="cover play" type="button" data-video="v1024.mp4" data-ig="https://www.instagram.com/reel/De4eS8JCmLz/" aria-label="Play: Wild rice box"><img src="ig-1024.jpg" alt="Cover: a man in the rain by the stall, captioned 'wild rice box'." loading="lazy"><span class="playicon" aria-hidden="true"></span></button>
         <div class="meta"><span class="num"><span class="cap">20,907</span>views</span><strong>Wild rice box</strong><span>Instagram</span><span>24 Oct 2026</span><span class="links"><a href="https://www.instagram.com/reel/De4eS8JCmLz/" target="_blank" rel="noopener">Watch on Instagram</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="r4">
+    <div class="row-head">
+      <h2 id="r4">r4films</h2>
+      <p>Events, brands and interiors</p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <button class="cover play wide" type="button" data-video="r4-vengaworld.mp4" data-wide="1" aria-label="Play: Vengaworld"><img src="r4-vengaworld.jpg" alt="Cover: A crowd and a car under the Vengaworld banner at night." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">0:42</span></button>
+        <div class="meta"><strong>Vengaworld</strong><span>Night car meet.</span><span>2026</span></div>
+      </div>
+      <div class="card">
+        <button class="cover play wide" type="button" data-video="r4-egx.mp4" data-wide="1" aria-label="Play: EGX Global brand film"><img src="r4-egx.jpg" alt="Cover: Two men in suits seated either side of a table, lit in green and orange." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">1:02</span></button>
+        <div class="meta"><strong>EGX Global brand film</strong><span>Interview film. First minute of the 3:23 film.</span><span>2026</span></div>
+      </div>
+      <div class="card">
+        <button class="cover play wide" type="button" data-video="r4-baitul-aziz.mp4" data-wide="1" aria-label="Play: Baitul Aziz refurbishment"><img src="r4-baitul-aziz.jpg" alt="Cover: Drone view of the London skyline and the Shard with the R4FILMS logo." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">1:33</span></button>
+        <div class="meta"><strong>Baitul Aziz refurbishment</strong><span>Building project from start to finish, with drone shots. Properteers Group.</span><span>2025</span></div>
+      </div>
+      <div class="card">
+        <button class="cover play wide" type="button" data-video="r4-light-upon-light.mp4" data-wide="1" aria-label="Play: Light Upon Light Global"><img src="r4-light-upon-light.jpg" alt="Cover: A speaker at a podium in front of a Light Upon Light Global stage." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">0:37</span></button>
+        <div class="meta"><strong>Light Upon Light Global</strong><span>Highlights of a live speaking event.</span><span>2025</span></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <button class="cover play" type="button" data-video="r4-desi-lounge.mp4" aria-label="Play: Poplar Reunion at Desi Lounge"><img src="r4-desi-lounge.jpg" alt="Cover: Friends greeting each other under a Poplar Reunion banner." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">1:03</span></button>
+        <div class="meta"><strong>Poplar Reunion at Desi Lounge</strong><span>Event recap</span><span>2026</span></div>
+      </div>
+      <div class="card">
+        <button class="cover play" type="button" data-video="r4-penthouse.mp4" aria-label="Play: London penthouse"><img src="r4-penthouse.jpg" alt="Cover: A grand piano by floor-to-ceiling windows over the London skyline." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">0:20</span></button>
+        <div class="meta"><strong>London penthouse</strong><span>Interior tour</span><span>2025</span></div>
+      </div>
+      <div class="card">
+        <button class="cover play" type="button" data-video="r4-coach-mensaa.mp4" aria-label="Play: Coach Mensaa"><img src="r4-coach-mensaa.jpg" alt="Cover: A man training with a dumbbell in a green-lit gym." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">0:28</span></button>
+        <div class="meta"><strong>Coach Mensaa</strong><span>Fitness coach promo</span><span>2024</span></div>
+      </div>
+      <div class="card">
+        <button class="cover play" type="button" data-video="r4-ea7.mp4" aria-label="Play: EA7 Emporio Armani"><img src="r4-ea7.jpg" alt="Cover: The front of an EA7 Emporio Armani store." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">0:09</span></button>
+        <div class="meta"><strong>EA7 Emporio Armani</strong><span>Store video</span><span>2024</span></div>
+      </div>
+      <div class="card">
+        <button class="cover play" type="button" data-video="r4-chateau-dax.mp4" aria-label="Play: Chateau d&#x27;Ax"><img src="r4-chateau-dax.jpg" alt="Cover: A dining table set under two warm pendant lamps." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">0:07</span></button>
+        <div class="meta"><strong>Chateau d&#x27;Ax</strong><span>Furniture showroom</span><span>2024</span></div>
+      </div>
+      <div class="card">
+        <button class="cover play" type="button" data-video="r4-internal-blessings.mp4" aria-label="Play: Internal Blessings"><img src="r4-internal-blessings.jpg" alt="Cover: A treatment room in pink light with the Internal Blessings logo." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">0:20</span></button>
+        <div class="meta"><strong>Internal Blessings</strong><span>Women&#x27;s health business promo</span><span>2025</span></div>
+      </div>
+      <div class="card">
+        <button class="cover play" type="button" data-video="r4-cave.mp4" aria-label="Play: Cave"><img src="r4-cave.jpg" alt="Cover: A neon wall sign: Work hard, be patient, consistent and never give up." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">0:10</span></button>
+        <div class="meta"><strong>Cave</strong><span>Clothing store</span><span>2024</span></div>
+      </div>
+      <div class="card">
+        <button class="cover play" type="button" data-video="r4-shoreditch.mp4" aria-label="Play: OSU Bio Food in Shoreditch"><img src="r4-shoreditch.jpg" alt="Cover: Two customers at the OSU Bio Food stall by a graffiti wall." loading="lazy"><span class="playicon" aria-hidden="true"></span><span class="len">1:26</span></button>
+        <div class="meta"><strong>OSU Bio Food in Shoreditch</strong><span>Street food stall</span><span>2026</span></div>
       </div>
     </div>
   </section>
@@ -302,6 +370,7 @@ dialog#player::backdrop { background: rgba(8, 9, 12, 0.82); }
 
   const dlg = document.getElementById('player'), pv = document.getElementById('pv'), pl = document.getElementById('plinks');
   document.querySelectorAll('button.play').forEach(b => b.addEventListener('click', () => {
+    dlg.classList.toggle('wide', !!b.dataset.wide);
     pv.src = b.dataset.video; pv.poster = b.querySelector('img')?.getAttribute('src') || '';
     pl.innerHTML = '';
     [['ig','Watch on Instagram'],['tt','Watch on TikTok']].forEach(([k,label]) => {
